@@ -341,6 +341,36 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
+/* ===== TRUST BAR ===== */
+.trust-bar {
+    background: #fff;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    justify-content: center;
+}
+
+.trust-item i {
+    font-size: 1.25rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.trust-item span {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--dark);
+}
+
 /* ===== SERVICES SECTION ===== */
 .service-card {
     background: #fff;
@@ -726,6 +756,59 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(0);
 }
 
+/* ===== CTA BANNER ===== */
+.cta-banner {
+    padding: 0;
+}
+
+.cta-banner-inner {
+    background: var(--gradient-primary);
+    border-radius: 16px;
+    padding: 3rem 3.5rem;
+    margin: -50px 0 60px;
+    position: relative;
+    z-index: 3;
+    box-shadow: 0 15px 40px rgba(0, 188, 212, 0.25);
+}
+
+.cta-banner-inner h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.cta-banner-inner p {
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    font-size: 1rem;
+}
+
+.cta-banner-inner .btn-light {
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: 50px;
+    color: var(--dark);
+    transition: var(--transition);
+}
+
+.cta-banner-inner .btn-light:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 767.98px) {
+    .cta-banner-inner {
+        padding: 2rem 1.5rem;
+        margin: -30px 15px 40px;
+        text-align: center;
+    }
+
+    .cta-banner-inner h3 {
+        font-size: 1.3rem;
+    }
+}
+
 /* ===== CONTACT SECTION ===== */
 .contact-section {
     background: linear-gradient(160deg, #0d1b2a 0%, #122a42 30%, #0a2540 60%, #0d1b2a 100%);
@@ -823,6 +906,25 @@ h1, h2, h3, h4, h5, h6 {
 .contact-form-wrapper .form-select:focus {
     border-color: var(--teal);
     box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.15);
+}
+
+/* ===== MAP ===== */
+.map-wrapper {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.map-wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 200px;
+    filter: grayscale(20%) contrast(1.05);
+    transition: var(--transition);
+}
+
+.map-wrapper:hover iframe {
+    filter: grayscale(0%) contrast(1);
 }
 
 /* ===== FOOTER ===== */
@@ -1026,14 +1128,6 @@ h1, h2, h3, h4, h5, h6 {
         font-size: 2rem;
     }
 
-    .testimonial-card {
-        padding: 2rem 1.5rem;
-    }
-
-    .testimonial-text {
-        font-size: 1rem;
-    }
-
     .contact-form-wrapper {
         padding: 1.5rem;
     }
@@ -1069,6 +1163,41 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
+/* ===== SCROLL TO TOP ===== */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: #fff;
+    border: none;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
+    z-index: 999;
+}
+
+.scroll-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 188, 212, 0.5);
+}
+
 /* ===== UTILITY ===== */
 .z-2 {
     z-index: 2;
@@ -1077,4 +1206,16 @@ h1, h2, h3, h4, h5, h6 {
 #about,
 #testimonials {
     overflow-x: hidden;
+}
+
+/* Top gradient border accent */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+    z-index: 9999;
 }

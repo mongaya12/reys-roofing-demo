@@ -74,33 +74,52 @@
         });
     }
 
-    // Simple form submission handler (placeholder)
-    function setupContactForm() {
-        const form = document.getElementById('contactForm');
-        if (!form) return;
+    // Form submission handler (placeholder)
+    function setupForms() {
+        var forms = document.querySelectorAll('#contactForm, #heroForm');
 
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
+        forms.forEach(function (form) {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
 
-            const btn = form.querySelector('button[type="submit"]');
-            const originalText = btn.innerHTML;
+                var btn = form.querySelector('button[type="submit"]');
+                var originalText = btn.innerHTML;
 
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
-            btn.disabled = true;
-
-            setTimeout(function () {
-                btn.innerHTML = '<i class="fas fa-check me-2"></i>Message Sent!';
-                btn.classList.remove('btn-gradient');
-                btn.classList.add('btn-success');
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+                btn.disabled = true;
 
                 setTimeout(function () {
-                    form.reset();
-                    btn.innerHTML = originalText;
-                    btn.disabled = false;
-                    btn.classList.remove('btn-success');
-                    btn.classList.add('btn-gradient');
-                }, 3000);
-            }, 1500);
+                    btn.innerHTML = '<i class="fas fa-check me-2"></i>Sent Successfully!';
+                    btn.classList.remove('btn-gradient');
+                    btn.classList.add('btn-success');
+
+                    setTimeout(function () {
+                        form.reset();
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                        btn.classList.remove('btn-success');
+                        btn.classList.add('btn-gradient');
+                    }, 3000);
+                }, 1500);
+            });
+        });
+    }
+
+    // Scroll to top button
+    function setupScrollTop() {
+        var btn = document.getElementById('scrollTopBtn');
+        if (!btn) return;
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 500) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+
+        btn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
@@ -116,7 +135,8 @@
         handleNavScroll();
         handleScrollAnimations();
         setupMobileNavClose();
-        setupContactForm();
+        setupForms();
+        setupScrollTop();
 
         // Initialize Fancybox
         if (typeof Fancybox !== 'undefined') {
